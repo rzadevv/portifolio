@@ -60,7 +60,7 @@ export function Stage({
   }
 
   return (
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-void">
+    <div className="relative flex h-full w-full items-center justify-center overflow-clip bg-void">
       <motion.div
         className="relative"
         style={{
@@ -139,7 +139,7 @@ export function Stage({
         </>
         )}
 
-        <div className="absolute overflow-hidden" style={SCREEN_RECT}>
+        <div className="absolute overflow-clip" style={SCREEN_RECT}>
           <div
             style={{
               width: `${k * 100}%`,

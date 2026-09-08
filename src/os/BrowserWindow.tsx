@@ -27,7 +27,7 @@ export function BrowserWindow({ children, onClose }: BrowserWindowProps) {
       transition={still ? { duration: 0 } : { duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
       style={{ transformOrigin: "50% 89%" }}
       className="absolute inset-x-[2.2cqh] bottom-0 top-[6.5cqh] flex flex-col
-                 overflow-hidden rounded-t-[2cqh] bg-[#1b212b]
+                 overflow-clip rounded-t-[2cqh] bg-[#1b212b]
                  shadow-[0_-0.4cqh_4cqh_rgba(0,0,0,0.55)]"
     >
       {/* tab strip */}
