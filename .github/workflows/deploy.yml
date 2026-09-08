@@ -25,6 +25,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # enablement: true turns Pages on via the API, so a fresh repo deploys
+      # without anyone visiting Settings first. Needs the pages: write scope
+      # granted above.
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
