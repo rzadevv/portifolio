@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { Stage } from "./scene/Stage";
 import { Desktop } from "./os/Desktop";
 import { BrowserWindow } from "./os/BrowserWindow";
@@ -38,14 +39,17 @@ export default function App() {
       glow={glow}
       lampOn={theme === "light"}
       onToggleLamp={toggleTheme}
+      zoomed={browserOpen}
       screen={
         <>
           <Desktop onOpenBrowser={() => setBrowserOpen(true)} showArrow={!browserOpen} />
-          {browserOpen && (
-            <BrowserWindow onClose={() => setBrowserOpen(false)}>
-              <Portfolio theme={theme} onToggleTheme={toggleTheme} />
-            </BrowserWindow>
-          )}
+          <AnimatePresence>
+            {browserOpen && (
+              <BrowserWindow key="browser" onClose={() => setBrowserOpen(false)}>
+                <Portfolio theme={theme} onToggleTheme={toggleTheme} />
+              </BrowserWindow>
+            )}
+          </AnimatePresence>
         </>
       }
     />

@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { SceneDefs } from "./SceneDefs";
 import { Room } from "./Room";
 import { Monitor } from "./Monitor";
@@ -10,6 +11,7 @@ import { Lamp } from "./Lamp";
 import { Plant } from "./Plant";
 import { StickyNote } from "./StickyNote";
 import { Hotspot } from "./Hotspot";
+import { useZoom } from "./useZoom";
 
 /**
  * The scene is authored in a 1600x1000 space. The stage box is locked to that
@@ -29,12 +31,22 @@ type StageProps = {
   glow?: number;
   lampOn?: boolean;
   onToggleLamp?: () => void;
+  /** Push in until the monitor's screen fills the viewport. */
+  zoomed?: boolean;
 };
 
 /** Four sips to empty. */
 const SIP = 0.25;
 
-export function Stage({ screen, glow = 1, lampOn = true, onToggleLamp }: StageProps) {
+export function Stage({
+  screen,
+  glow = 1,
+  lampOn = true,
+  onToggleLamp,
+  zoomed = false,
+}: StageProps) {
+  const { k, y } = useZoom();
+  const still = useReducedMotion();
   const [level, setLevel] = useState(1);
   const [sips, setSips] = useState(0);
   const [noteOpen, setNoteOpen] = useState(false);
@@ -49,9 +61,22 @@ export function Stage({ screen, glow = 1, lampOn = true, onToggleLamp }: StagePr
 
   return (
     <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-void">
-      <div
+      <motion.div
         className="relative"
-        style={{ width: "min(100vw, calc(100dvh * 1.6))", aspectRatio: "16 / 10" }}
+        style={{
+          width: "min(100vw, calc(100dvh * 1.6))",
+          aspectRatio: "16 / 10",
+          willChange: "transform",
+        }}
+        initial={false}
+        animate={{ scale: zoomed ? k : 1, y: zoomed ? y : 0 }}
+        transition={
+          still
+            ? { duration: 0 }
+            : zoomed
+              ? { duration: 0.62, delay: 0.18, ease: [0.22, 1, 0.36, 1] }
+              : { duration: 0.55, ease: [0.65, 0, 0.35, 1] }
+        }
       >
         {/* the wall and desk continue past the stage, so a wide viewport gets
             more room rather than letterbox bars */}
@@ -74,16 +99,18 @@ export function Stage({ screen, glow = 1, lampOn = true, onToggleLamp }: StagePr
         >
           <SceneDefs />
           <Room />
-          <Plant stirred={plantStirred} />
-          <Lamp on={lampOn} />
-          <ScreenBloom intensity={glow} />
+          <Plant stirred={plantStirred} paused={zoomed} />
+          <Lamp on={lampOn} paused={zoomed} />
+          <ScreenBloom intensity={glow} still={still || zoomed} />
           <Monitor />
           <Keyboard />
           <Mouse />
-          <Mug level={level} sips={sips} />
+          <Mug level={level} sips={sips} paused={zoomed} />
           <StickyNote revealed={noteOpen} taps={noteTaps} />
         </svg>
 
+        {!zoomed && (
+        <>
         <Hotspot
           label={
             level > 0 ? "Take a sip of coffee" : "The mug is empty"
@@ -109,22 +136,32 @@ export function Stage({ screen, glow = 1, lampOn = true, onToggleLamp }: StagePr
           box={[78, 486, 162, 312]}
           onHoverChange={setPlantStirred}
         />
+        </>
+        )}
 
-        <div
-          className="absolute overflow-hidden"
-          style={{ ...SCREEN_RECT, containerType: "size" }}
-        >
-          {screen}
+        <div className="absolute overflow-hidden" style={SCREEN_RECT}>
+          <div
+            style={{
+              width: `${k * 100}%`,
+              height: `${k * 100}%`,
+              transform: `scale(${1 / k})`,
+              transformOrigin: "0 0",
+              containerType: "size",
+            }}
+          >
+            {screen}
+          </div>
           <div
             className="pointer-events-none absolute inset-0"
             style={{
               background:
                 "repeating-linear-gradient(0deg, rgba(0,0,0,0.5) 0 1px, transparent 1px 4px)",
-              opacity: 0.09,
+              opacity: zoomed ? 0 : 0.09,
+              transition: "opacity 500ms ease",
             }}
           />
         </div>
-      </div>
+      </motion.div>
 
       {/* the light doesn't stop at the stage edge */}
       <div
@@ -132,6 +169,8 @@ export function Stage({ screen, glow = 1, lampOn = true, onToggleLamp }: StagePr
         style={{
           background:
             "radial-gradient(ellipse 60% 50% at 50% 36%, rgba(217,102,47,0.10), transparent 70%)",
+          opacity: zoomed ? 0 : 1,
+          transition: "opacity 500ms ease",
         }}
       />
       <div
@@ -139,6 +178,8 @@ export function Stage({ screen, glow = 1, lampOn = true, onToggleLamp }: StagePr
         style={{
           background:
             "radial-gradient(ellipse 58% 58% at 50% 42%, transparent 46%, rgba(7,10,15,0.24) 76%, rgba(7,10,15,0.78) 100%)",
+          opacity: zoomed ? 0 : 1,
+          transition: "opacity 500ms ease",
         }}
       />
     </div>

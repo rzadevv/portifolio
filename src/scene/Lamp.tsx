@@ -1,16 +1,16 @@
-type LampProps = { on?: boolean };
+type LampProps = { on?: boolean; paused?: boolean };
 
 /**
  * Shade sits at (1268,356) turned 32deg, so its mouth spans roughly
  * (1204,375)-(1279,422) and the beam runs down-left onto the desk.
  */
-export function Lamp({ on = true }: LampProps) {
+export function Lamp({ on = true, paused = false }: LampProps) {
   const glow = { opacity: on ? 1 : 0, transition: "opacity 420ms ease" };
 
   return (
     <g>
       <g style={glow}>
-        <path d="M 1204 375 L 1279 422 L 1122 892 L 747 892 Z" fill="url(#lampCone)" filter="url(#softEdge)" />
+        <path d="M 1204 375 L 1279 422 L 1122 892 L 747 892 Z" fill="url(#lampCone)" filter={paused ? undefined : "url(#softEdge)"} />
         <ellipse cx="940" cy="856" rx="230" ry="58" fill="url(#lampPool)" />
       </g>
 

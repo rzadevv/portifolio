@@ -9,8 +9,8 @@ const FRONDS = [
   { x: 168, y: 518, rot: 6, rx: 10, ry: 24, lit: false },
 ];
 
-export function Plant({ stirred = false }: { stirred?: boolean }) {
-  const still = useReducedMotion();
+export function Plant({ stirred = false, paused = false }: { stirred?: boolean; paused?: boolean }) {
+  const still = useReducedMotion() || paused;
 
   // ambient sway from load; hovering stirs the air a little harder
   const sway = still

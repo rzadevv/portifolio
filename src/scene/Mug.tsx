@@ -5,6 +5,8 @@ type MugProps = {
   level: number;
   /** Increments on each sip, so the wiggle replays even at the same level. */
   sips: number;
+  /** Rest the idle loops while the room is off screen. */
+  paused?: boolean;
 };
 
 const RIM_Y = 736;
@@ -16,8 +18,8 @@ const WISPS = [
   { d: "M 322 716 C 316 700 330 690 322 672", w: 2, peak: 0.15 },
 ];
 
-export function Mug({ level, sips }: MugProps) {
-  const still = useReducedMotion();
+export function Mug({ level, sips, paused = false }: MugProps) {
+  const still = useReducedMotion() || paused;
   const t = Math.min(Math.max(level, 0), 1);
 
   const liquidY = FLOOR_Y - (FLOOR_Y - RIM_Y) * t;

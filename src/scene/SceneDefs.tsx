@@ -69,13 +69,17 @@ export function SceneDefs() {
         <stop offset="100%" stopColor="#f0a93c" stopOpacity="0" />
       </radialGradient>
 
-      {/* the screen is the room's brightest thing; this is the light it sheds */}
-      <filter id="bloom" x="-60%" y="-60%" width="220%" height="220%">
-        <feGaussianBlur stdDeviation="58" />
-      </filter>
-      <filter id="bloomTight" x="-40%" y="-40%" width="180%" height="180%">
-        <feGaussianBlur stdDeviation="18" />
-      </filter>
+      <radialGradient id="bloomWide">
+        <stop offset="0%" stopColor="#ffe3bd" stopOpacity="0.3" />
+        <stop offset="42%" stopColor="#ffe3bd" stopOpacity="0.14" />
+        <stop offset="100%" stopColor="#ffe3bd" stopOpacity="0" />
+      </radialGradient>
+
+      <radialGradient id="bloomTight">
+        <stop offset="0%" stopColor="#fff0dc" stopOpacity="0.34" />
+        <stop offset="55%" stopColor="#fff0dc" stopOpacity="0.16" />
+        <stop offset="100%" stopColor="#fff0dc" stopOpacity="0" />
+      </radialGradient>
 
       <radialGradient id="vignette">
         <stop offset="52%" stopColor="#070a0f" stopOpacity="0" />

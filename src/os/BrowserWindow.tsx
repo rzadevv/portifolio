@@ -17,6 +17,13 @@ export function BrowserWindow({ children, onClose }: BrowserWindowProps) {
     <motion.div
       initial={{ opacity: 0, scale: 0.16, y: 22 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
+      exit={{
+        opacity: 0,
+        scale: 0.16,
+        y: 22,
+        // hold until the zoom has pulled back out, then collapse into the dock
+        transition: still ? { duration: 0 } : { delay: 0.4, duration: 0.26, ease: [0.4, 0, 1, 1] },
+      }}
       transition={still ? { duration: 0 } : { duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
       style={{ transformOrigin: "50% 89%" }}
       className="absolute inset-x-[2.2cqh] bottom-0 top-[6.5cqh] flex flex-col
