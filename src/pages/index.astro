@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const projects = (await getCollection('projects', (p) => !p.data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const links = site.links.filter((l) => l.href);
+---
+
+<Base>
+  <div class="lede">
+    {site.intro.map((p) => <p>{p}</p>)}
+  </div>
+  <ul class="links meta" aria-label="Links">
+    {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+  </ul>
+
+  <section class="section" aria-labelledby="work">
+    <h2 id="work">Selected work</h2>
+    <ul class="rows">
+      {projects.map((p) => (
+        <li class="row">
+          <a href={`/projects/${p.id}/`}>
+            <span class="t">{p.data.title}</span>
+            <span class="d">{p.data.year}</span>
+            <span class="s">{p.data.summary}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+    <ul class="rows">
+      {site.experience.map((e) => (
+        <li class="row">
+          <div>
+            <span class="t">{e.role}</span>
+            <span class="d">{e.period}</span>
+            <span class="s">{e.org}{e.note && `. ${e.note}`}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {site.currently && (
+    <section class="section" aria-labelledby="currently">
+      <h2 id="currently">Currently</h2>
+      <p>{site.currently}</p>
+    </section>
+  )}
+</Base>
