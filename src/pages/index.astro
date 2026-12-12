@@ -10,8 +10,9 @@ const links = site.links.filter((l) => l.href);
 ---
 
 <Base>
+  <h1 class="masthead">{site.name}</h1>
   <div class="lede">
-    {site.intro.map((p) => <p>{p}</p>)}
+    {site.intro.map((p) => <p set:html={p} />)}
   </div>
   <ul class="links meta" aria-label="Links">
     {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
@@ -34,13 +35,12 @@ const links = site.links.filter((l) => l.href);
 
   <section class="section" aria-labelledby="experience">
     <h2 id="experience">Experience</h2>
-    <ul class="rows">
+    <ul class="rows compact">
       {site.experience.map((e) => (
         <li class="row">
           <div>
-            <span class="t">{e.role}</span>
+            <span><span class="t">{e.role}</span><span class="o">{e.org}{e.note && `. ${e.note}`}</span></span>
             <span class="d">{e.period}</span>
-            <span class="s">{e.org}{e.note && `. ${e.note}`}</span>
           </div>
         </li>
       ))}

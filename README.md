@@ -23,5 +23,6 @@ Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and
 ## Editing content
 
 - **Project:** add `src/content/projects/<slug>.md`. Frontmatter: `title`, `summary`, optional `year`, `order`, `links`, `draft`. Images referenced from the Markdown with a relative path are optimised at build time.
+- **Figures and videos:** put the files in `public/media/` and write `<figure>` HTML in the Markdown, with `width`/`height` set and `alt` (images) or `aria-label` (videos). Files there are not optimised, so compress them first. Add `data-loop` to a `<video>` to make it play only while visible.
 - **Note:** add `src/content/notes/<slug>.md` with `title`, `summary` and `date`. The Notes link appears in the header once one exists.
 - Colours, spacing and font families are the tokens at the top of `src/styles/global.css`. Changing a font also means changing its imports and preloads in `src/layouts/Base.astro`.

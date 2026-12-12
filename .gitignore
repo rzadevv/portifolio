@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # Browser-tool screenshots
 .playwright-mcp/
+
+# Serena MCP tool state
+.serena/
