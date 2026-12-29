@@ -1,7 +1,7 @@
 ---
 title: MoLF decoding
 summary: Studying expert specialization in a model that predicts gene expression from H&E slides.
-order: 2
+order: 3
 year: 2026
 links:
   - { label: Source, href: "https://github.com/rzadevv/MoLFDecoding" }

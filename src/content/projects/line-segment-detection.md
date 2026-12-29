@@ -1,7 +1,7 @@
 ---
 title: Line segment detection
 summary: Combining local edge scoring with global graph-based grouping.
-order: 4
+order: 5
 year: 2026
 ---
 

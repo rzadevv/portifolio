@@ -1,7 +1,7 @@
 ---
 title: Gomoku engine
 summary: A residual CNN that predicts expert moves, built into a playable engine.
-order: 5
+order: 6
 year: 2025
 links:
   - { label: Source, href: "https://github.com/rzadevv/GomokuSengine" }

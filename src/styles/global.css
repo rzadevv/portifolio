@@ -160,6 +160,10 @@ p { margin: 0 0 1.1em; text-wrap: pretty; }
 .prose li::marker { color: var(--muted); }
 .prose blockquote { margin: 1.5rem 0; padding-left: 1.1rem; border-left: 2px solid var(--accent); color: var(--muted); }
 .prose blockquote p:last-child { margin-bottom: 0; }
+.prose table { width: 100%; margin: 1.5rem 0; border-collapse: collapse; font: 0.875rem/1.45 var(--sans); font-variant-numeric: tabular-nums; }
+.prose :is(th, td) { padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--border); text-align: left; }
+.prose :is(th, td):last-child { padding-right: 0; }
+.prose th { color: var(--muted); font-weight: 500; vertical-align: bottom; }
 .prose hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
 .prose img { display: block; max-width: 100%; height: auto; border-radius: 2px; margin-block: 1.75rem; }
 .prose figure { margin: 2.25rem 0; }
